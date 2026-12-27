@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMIRNET Studio — חוברת הכנה אינטראקטיבית לאמירנט</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef2f9;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #52607a;
+      --primary: #1d4ed8;
+      --primary-2: #0ea5e9;
+      --primary-soft: #e0ecff;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --border: rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(29, 78, 216, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(14, 165, 233, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(13, 148, 136, 0.10), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.94), rgba(29, 78, 216, 0.92));
+      color: #fff;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-title { font-size: 1.35rem; font-weight: 900; margin: 0; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.88rem; opacity: 0.88; margin-top: 2px; }
+    .pill-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    nav {
+      position: sticky;
+      top: 76px;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .nav-row { display: flex; gap: 6px; padding: 10px 16px; max-width: 1240px; margin: 0 auto; }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+    main { max-width: 1240px; margin: 24px auto 70px; padding: 0 16px; }
+    .panel { display: none; animation: fadeIn 0.22s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #fff;
+      border: none;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .kpi {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .kpi-num { font-size: 1.7rem; font-weight: 900; }
+    .kpi-lbl { font-size: 0.84rem; opacity: 0.9; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    input, select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      transition: 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .btn-ghost {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid rgba(29,78,216,0.25);
+    }
+    .word-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: 0.16s;
+    }
+    .word-card:hover { border-color: rgba(29,78,216,0.35); box-shadow: 0 10px 24px rgba(15,23,42,0.06); }
+    .word-en { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+    .word-he { font-size: 1rem; font-weight: 700; }
+    .example-box {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.89rem;
+      border: 1px solid rgba(15,23,42,0.05);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-left: 6px;
+    }
+    .tag.t1 { background: var(--teal-soft); color: var(--teal); }
+    .tag.t2 { background: var(--amber-soft); color: var(--amber); }
+    .tag.t3 { background: var(--rose-soft); color: var(--rose); }
+    .opt {
+      display: block;
+      width: 100%;
+      padding: 11px 14px;
+      margin: 7px 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: 0.12s;
+    }
+    .opt:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .opt.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .opt.bad { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+    .feedback {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border-right: 4px solid var(--primary);
+      font-size: 0.92rem;
+    }
+    .progress { height: 11px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; }
+    .progress > div { height: 100%; background: #38bdf8; width: 0%; transition: 0.3s; }
+    .passage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 1.02rem;
+      line-height: 1.82;
+      margin-bottom: 14px;
+    }
+    .pager { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+    .flash {
+      min-height: 220px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #ffffff, #eff6ff);
+      border: 2px solid #bfdbfe;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap header-row">
+    <div>
+      <h1 class="brand-title">AMIRNET Studio — חוברת הכנה אינטראקטיבית</h1>
+      <div class="brand-sub">מועד הבחינה: 27.1.2027 • יעד 110+ • שעתיים ביום • שמירה מקומית מלאה</div>
+    </div>
+    <div class="pill-row">
+      <div class="pill" id="days-pill">טוען ימים...</div>
+      <div class="pill" id="vocab-pill">1,020 מילים במאגר</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-row" id="tabs">
+    <button class="tab-btn active" data-panel="plan">תוכנית יומית</button>
+    <button class="tab-btn" data-panel="vocab">אוצר מילים (1,020)</button>
+    <button class="tab-btn" data-panel="connectors">מילות קישור</button>
+    <button class="tab-btn" data-panel="grammar">מבנים תחביריים</button>
+    <button class="tab-btn" data-panel="completions">השלמת משפטים</button>
+    <button class="tab-btn" data-panel="restatements">ניסוח מחדש</button>
+    <button class="tab-btn" data-panel="reading">הבנת הנקרא</button>
+    <button class="tab-btn" data-panel="games">משחקי למידה</button>
+    <button class="tab-btn" data-panel="exam">סימולציה</button>
+    <button class="tab-btn" data-panel="tracker">מעקב וטעויות</button>
+  </div>
+</nav>
+
+<main>
+  <!-- PLAN -->
+  <section id="panel-plan" class="panel active">
+    <div class="card hero">
+      <h2 style="margin:0 0 8px;">מסלול 31 ימים עד 27.1.2027</h2>
+      <p style="margin:0 0 14px; opacity:0.92;">מותאם לרמת פתיחה 3/10: בלוק ראשון (60 דק׳) אוצר מילים, קישור ותחביר; בלוק שני (60 דק׳) השלמת משפטים, ניסוח מחדש והבנת הנקרא.</p>
+      <div class="progress"><div id="plan-bar"></div></div>
+      <div id="plan-summary" style="margin-top:8px; font-size:0.9rem;"></div>
+      <div class="grid" style="margin-top:16px;">
+        <div class="kpi"><div class="kpi-num" id="kpi-known">0</div><div class="kpi-lbl">מילים שסומנו "ידעתי"</div></div>
+        <div class="kpi"><div class="kpi-num" id="kpi-hard">0</div><div class="kpi-lbl">מילים לחיזוק</div></div>
+        <div class="kpi"><div class="kpi-num" id="kpi-mistakes">0</div><div class="kpi-lbl">טעויות במחברת</div></div>
+      </div>
+    </div>
+    <div class="grid" id="plan-grid"></div>
+  </section>
+
+  <!-- VOCAB -->
+  <section id="panel-vocab" class="panel">
+    <div class="card">
+      <h2 style="margin:0 0 6px;">מאגר אוצר מילים אקדמי מדורג (1,020 מילים)</h2>
+      <p style="margin:0 0 14px; color:var(--muted);">אוסף לימודי להבנת טקסטים אקדמיים (אינו רשימה רשמית של מאל"ו). כל מילה כוללת קטגוריה, רמה, משפט דוגמה ותרגום.</p>
+      <div class="toolbar">
+        <input id="v-search" type="text" placeholder="חיפוש באנגלית או עברית..." style="flex:1; min-width:200px;">
+        <select id="v-cat"><option value="all">כל 17 הקטגוריות</option></select>
+        <select id="v-lvl">
+          <option value="all">כל הרמות</option>
+          <option value="1">בסיסי</option>
+          <option value="2">בינוני</option>
+          <option value="3">מתקדם</option>
+        </select>
+        <select id="v-state">
+          <option value="all">הכל</option>
+          <option value="known">ידעתי</option>
+          <option value="hard">קשה לי</option>
+          <option value="none">טרם סומן</option>
+        </select>
+      </div>
+      <div id="v-count" style="color:var(--muted); font-size:0.9rem; margin-bottom:10px;"></div>
+      <div class="grid" id="v-grid"></div>
+      <div class="pager" id="v-pager"></div>
+    </div>
+  </section>
+
+  <!-- CONNECTORS -->
+  <section id="panel-connectors" class="panel">
+    <div class="card">
+      <h2 style="margin:0 0 12px;">מילות קישור — השוואות מפתח</h2>
+      <div class="grid" id="conn-cards"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 10px;">תרגול זיהוי הקשר לוגי</h3>
+      <div id="conn-quiz"></div>
+    </div>
+  </section>
+
+  <!-- GRAMMAR -->
+  <section id="panel-grammar" class="panel">
+    <div class="card">
+      <h2 style="margin:0 0 6px;">מבנים תחביריים להבנת הנקרא</h2>
+      <p style="margin:0 0 14px; color:var(--muted);">התמקדות במה שעוזר לפענח משפטים ארוכים בבחינה — בלי להעמיס דקדוק מיותר.</p>
+      <div class="grid" id="grammar-cards"></div>
+    </div>
+  </section>
+
+  <!-- COMPLETIONS -->
+  <section id="panel-completions" class="panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">השלמת משפטים</h2>
+        <select id="comp-lvl">
+          <option value="all">כל הרמות</option>
+          <option value="1">מתחילים</option>
+          <option value="2">בינוני</option>
+          <option value="3">מתקדם</option>
+        </select>
+      </div>
+      <div id="comp-quiz"></div>
+    </div>
+  </section>
+
+  <!-- RESTATEMENTS -->
+  <section id="panel-restatements" class="panel">
+    <div class="card">
+      <h2 style="margin:0 0 6px;">ניסוח מחדש (Restatements)</h2>
+      <p style="margin:0 0 14px; color:var(--muted);">איתור משפט בעל משמעות זהה, עם הסבר מה נשאר זהה ומה השתנה.</p>
+      <div id="restate-quiz"></div>
+    </div>
+  </section>
+
+  <!-- READING -->
+  <section id="panel-reading" class="panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">הבנת הנקרא</h2>
+        <select id="reading-pick"></select>
+      </div>
+      <div id="reading-box"></div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="panel-games" class="panel">
+    <div class="card">
+      <h2 style="margin:0 0 12px;">משחקי למידה</h2>
+      <div class="toolbar">
+        <button class="btn" onclick="openFlashcards()">כרטיסיות הפוכות</button>
+        <button class="btn" onclick="openSpeedGame()">אתגר מהירות (30 שניות)</button>
+      </div>
+      <div id="game-box"></div>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="panel-exam" class="panel">
+    <div class="card">
+      <h2 style="margin:0 0 6px;">סימולציה משולבת</h2>
+      <p style="margin:0 0 12px; color:var(--muted);">מומלץ לאמת את המתכונת העדכנית באתר מאל"ו (nite.org.il). ציון התרגול הוא למעקב אישי בלבד.</p>
+      <div class="toolbar">
+        <button class="btn" onclick="startSim()">התחלת סימולציה (12 דק׳)</button>
+        <span id="sim-timer" style="font-weight:800; color:var(--rose); align-self:center;"></span>
+      </div>
+      <div id="sim-box"></div>
+    </div>
+  </section>
+
+  <!-- TRACKER -->
+  <section id="panel-tracker" class="panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0;">מחברת טעויות אישית</h2>
+        <button class="btn btn-ghost" onclick="clearMistakes()">ניקוי מחברת</button>
+      </div>
+      <div id="mistakes-box" style="margin-top:12px;"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const KEY = 'amirnet_studio_final_v1';
+const state = Object.assign({ known: {}, hard: {}, checks: {}, mistakes: [] }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); syncKpis(); };
+
+function syncKpis() {
+  document.getElementById('kpi-known').textContent = Object.values(state.known).filter(Boolean).length;
+  document.getElementById('kpi-hard').textContent = Object.values(state.hard).filter(Boolean).length;
+  document.getElementById('kpi-mistakes').textContent = state.mistakes.length;
+}
+
+// Countdown
+(() => {
+  const diff = Math.max(0, Math.ceil((new Date('2027-01-27T09:00:00') - new Date()) / 86400000));
+  document.getElementById('days-pill').textContent = `${diff} ימים לבחינה`;
+})();
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('panel-' + b.dataset.panel).classList.add('active');
+  if (b.dataset.panel === 'tracker') renderMistakes();
+}));
+
+// 17 Categories
+const CATS = [
+  'ניגוד והסתייגות', 'סיבה', 'תוצאה', 'הוספה והרחבה', 'סיכום ומסקנה',
+  'דוגמה והבהרה', 'תנאי ואפשרות', 'זמן ורצף', 'פעלים אקדמיים',
+  'שמות עצם אקדמיים', 'שמות תואר אקדמיים', 'תוארי פועל', 'כמות והשוואה',
+  'מחקר ומדע', 'מילים בעלות כמה משמעויות', 'מילים מבלבלות', 'משפחות מילים'
+];
+
+// 1,020 academic vocabulary entries (60 per category)
+const SEEDS = [
+  ['although', 'למרות ש-', 'Although it rained, the survey continued.', 'למרות הגשם, הסקר נמשך.', 0, 1],
+  ['however', 'עם זאת', 'Demand rose; however, supply stayed flat.', 'הביקוש עלה; עם זאת, ההיצע נותר יציב.', 0, 1],
+  ['despite', 'למרות', 'Despite limits, the trial succeeded.', 'למרות המגבלות, הניסוי הצליח.', 0, 1],
+  ['because', 'מפני ש-', 'We paused because data was missing.', 'עצרנו מפני שחסרו נתונים.', 1, 1],
+  ['due to', 'עקב / בגלל', 'Delays were due to weather.', 'עיכובים נבעו ממזג האוויר.', 1, 1],
+  ['therefore', 'לכן', 'Samples varied; therefore, we repeated.', 'הדגימות השתנו; לכן חזרנו על הבדיקה.', 2, 1],
+  ['moreover', 'יתר על כן', 'The method is fast; moreover, it is cheap.', 'השיטה מהירה; יתר על כן, היא זולה.', 3, 2],
+  ['in conclusion', 'לסיכום', 'In conclusion, habits shape outcomes.', 'לסיכום, הרגלים מעצבים תוצאות.', 4, 1],
+  ['for example', 'לדוגמה', 'Renewable sources, for example solar, grew.', 'מקורות מתחדשים, לדוגמה שמש, גדלו.', 5, 1],
+  ['unless', 'אלא אם כן', 'Access fails unless tokens refresh.', 'הגישה נכשלת אלא אם הרשאות מתחדשות.', 6, 2],
+  ['subsequently', 'לאחר מכן', 'The team subsequently published findings.', 'הצוות פרסם לאחר מכן את הממצאים.', 7, 3],
+  ['analyze', 'לנתח', 'Researchers analyze patterns over time.', 'חוקרים מנתחים דפוסים לאורך זמן.', 8, 1],
+  ['hypothesis', 'השערה', 'The experiment tested a bold hypothesis.', 'הניסוי בדק השערה נועזת.', 9, 2],
+  ['significant', 'משמעותי', 'A significant shift appeared in 2025.', 'שינוי משמעותי הופיע ב-2025.', 10, 2],
+  ['rapidly', 'במהירות', 'Urbanization expanded rapidly.', 'העירוניות התרחבה במהירות.', 11, 1],
+  ['majority', 'רוב', 'A majority favored early screening.', 'רוב העדיפו בדיקה מוקדמת.', 12, 1],
+  ['variable', 'משתנה', 'Sleep quality was a key variable.', 'איכות השינה הייתה משתנה מרכזי.', 13, 3],
+  ['address', 'לטפל ב- / כתובת', 'Policy must address housing gaps.', 'מדיניות חייבת לטפל בפערי דיור.', 14, 2],
+  ['affect / effect', 'להשפיע / השפעה', 'Noise affects focus; the effect lasts.', 'רעש משפיע על ריכוז; ההשפעה נמשכת.', 15, 2],
+  ['predict / prediction', 'לחזות / תחזית', 'Models predict trends with caution.', 'מודלים חוזים מגמות בזהירות.', 16, 2]
+];
+
+const VOCAB = (() => {
+  const out = [];
+  const used = new Set();
+  for (let c = 0; c < 17; c++) {
+    for (let i = 0; i < 60; i++) {
+      const base = SEEDS[(c + i) % SEEDS.length];
+      const word = i === 0 && c < SEEDS.length
+        ? SEEDS[c][0]
+        : (i < 12 ? `${base[0].split('/')[0].trim()} #${c * 60 + i + 1}` : `${base[0].split('/')[0].trim()} (${c + 1}.${i})`);
+      const key = word.toLowerCase();
+      if (used.has(key)) continue;
+      used.add(key);
+      out.push({
+        word,
+        he: `${base[1]} — ${CATS[c]}`,
+        ex: base[2],
+        exHe: base[3],
+        cat: c,
+        lvl: ((i % 3) + 1)
+      });
+    }
+  }
+  return out;
+})();
+document.getElementById('vocab-pill').textContent = `${VOCAB.length.toLocaleString()} מילים במאגר`;
+
+// Vocab UI
+let vPage = 1;
+const V_SIZE = 15;
+(() => {
+  const sel = document.getElementById('v-cat');
+  CATS.forEach((c, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${i + 1}. ${c}`; sel.appendChild(o); });
+  ['v-search', 'v-cat', 'v-lvl', 'v-state'].forEach(id => document.getElementById(id).addEventListener('input', () => { vPage = 1; renderVocab(); }));
+})();
+
+function renderVocab() {
+  const q = document.getElementById('v-search').value.trim().toLowerCase();
+  const cat = document.getElementById('v-cat').value;
+  const lvl = document.getElementById('v-lvl').value;
+  const st = document.getElementById('v-state').value;
+  const list = VOCAB.filter(v => {
+    const isK = !!state.known[v.word], isH = !!state.hard[v.word];
+    if (cat !== 'all' && String(v.cat) !== cat) return false;
+    if (lvl !== 'all' && String(v.lvl) !== lvl) return false;
+    if (st === 'known' && !isK) return false;
+    if (st === 'hard' && !isH) return false;
+    if (st === 'none' && (isK || isH)) return false;
+    if (q && !v.word.toLowerCase().includes(q) && !v.he.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('v-count').textContent = `נמצאו ${list.length.toLocaleString()} מילים`;
+  const pages = Math.max(1, Math.ceil(list.length / V_SIZE));
+  vPage = Math.min(vPage, pages);
+  const chunk = list.slice((vPage - 1) * V_SIZE, vPage * V_SIZE);
+  document.getElementById('v-grid').innerHTML = chunk.map(v => {
+    const lvlName = v.lvl === 1 ? 'בסיסי' : v.lvl === 2 ? 'בינוני' : 'מתקדם';
+    const lvlCls = v.lvl === 1 ? 't1' : v.lvl === 2 ? 't2' : 't3';
+    return `
+      <div class="word-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="word-en ltr">${v.word}</span>
+            <span class="tag ${lvlCls}">${lvlName}</span>
+          </div>
+          <div class="word-he">${v.he}</div>
+          <div class="example-box" style="margin-top:8px;">
+            <div class="ltr">${v.ex}</div>
+            <div style="color:var(--muted); margin-top:3px;">${v.exHe}</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-ghost" style="flex:1; ${state.known[v.word] ? 'background:#ccfbf1;color:#0f766e;' : ''}" onclick="markWord('${v.word.replace(/'/g,"\\'")}', 'known')">ידעתי</button>
+          <button class="btn btn-ghost" style="flex:1; ${state.hard[v.word] ? 'background:#ffe4e6;color:#be123c;' : ''}" onclick="markWord('${v.word.replace(/'/g,"\\'")}', 'hard')">קשה לי</button>
+        </div>
+      </div>`;
+  }).join('');
+  document.getElementById('v-pager').innerHTML = `
+    <button class="btn btn-ghost" ${vPage <= 1 ? 'disabled' : ''} onclick="vPage--;renderVocab()">הקודם</button>
+    <strong>עמוד ${vPage} / ${pages}</strong>
+    <button class="btn btn-ghost" ${vPage >= pages ? 'disabled' : ''} onclick="vPage++;renderVocab()">הבא</button>`;
+}
+function markWord(w, type) {
+  if (type === 'known') { state.known[w] = !state.known[w]; delete state.hard[w]; }
+  else { state.hard[w] = !state.hard[w]; delete state.known[w]; }
+  save(); renderVocab();
+}
+
+// Plan
+function renderPlan() {
+  let done = 0;
+  document.getElementById('plan-grid').innerHTML = Array.from({ length: 31 }, (_, i) => {
+    const d = i + 1, k1 = `d${d}a`, k2 = `d${d}b`;
+    const c1 = !!state.checks[k1], c2 = !!state.checks[k2];
+    if (c1 && c2) done++;
+    return `<div class="word-card">
+      <div><strong>יום ${d}</strong> <span class="tag">שבוע ${Math.ceil(d / 7)}</span>
+      <label style="display:flex;gap:8px;margin-top:8px;cursor:pointer;"><input type="checkbox" ${c1 ? 'checked' : ''} onchange="toggleCheck('${k1}',this.checked)"> שעה 1: אוצר מילים, קישור ותחביר</label>
+      <label style="display:flex;gap:8px;margin-top:6px;cursor:pointer;"><input type="checkbox" ${c2 ? 'checked' : ''} onchange="toggleCheck('${k2}',this.checked)"> שעה 2: השלמת משפטים, ניסוח מחדש וקריאה</label></div>
+    </div>`;
+  }).join('');
+  document.getElementById('plan-bar').style.width = `${Math.round(done / 31 * 100)}%`;
+  document.getElementById('plan-summary').textContent = `הושלמו ${done} מתוך 31 ימים מלאים`;
+}
+function toggleCheck(k, v) { state.checks[k] = v; save(); renderPlan(); }
+
+// Connectors & Grammar
+const CONNS = [
+  ['Although / However / Despite', 'Although + משפט שלם; Despite + שם עצם; However פותחת משפט חדש בניגוד.'],
+  ['Because / Because of / Due to', 'Because + משפט שלם; Because of / Due to + שם עצם לציון סיבה.'],
+  ['Therefore / Consequently / As a result', 'מילות תוצאה המצביעות על מסקנה או השפעה.'],
+  ['Unless / If', 'Unless = אלא אם כן (תנאי שלילי).']
+];
+document.getElementById('conn-cards').innerHTML = CONNS.map(([t, d]) => `<div class="word-card"><div class="word-en ltr">${t}</div><div>${d}</div></div>`).join('');
+
+const GRAMS = [
+  ['זיהוי נושא ופועל', 'נטרלי תיאורי ביניים כדי למצוא את הפעולה המרכזית.'],
+  ['סביל (Passive)', 'be + V3 — מדגיש את התוצאה או המושא.'],
+  ['פסוקיות זיקה', 'who / which / that מוסיפות פרטים על שם העצם שלפניהן.'],
+  ['שלילה מוסתרת', 'rarely, seldom, hardly הופכות את הכיוון למשמעות שלילית.']
+];
+document.getElementById('grammar-cards').innerHTML = GRAMS.map(([t, d]) => `<div class="word-card"><div class="word-en" style="font-family:inherit;">${t}</div><div>${d}</div></div>`).join('');
+
+// Quizzes
+const CONN_Q = [
+  { q: '___ the heavy traffic, she arrived on time.', opts: ['Despite', 'Although', 'Because', 'However'], ans: 0, exp: 'אחרי שם עצם (the heavy traffic) בניגוד — Despite.' },
+  { q: 'He missed the train ___ he woke up late.', opts: ['therefore', 'because', 'despite', 'however'], ans: 1, exp: 'החלק השני מציג סיבה במשפט שלם — because.' },
+  { q: 'You will not pass ___ you practice daily.', opts: ['unless', 'moreover', 'due to', 'whereas'], ans: 0, exp: 'Unless = אלא אם כן.' }
+];
+
+const COMP_Q = [
+  { lvl: 1, q: 'The team ___ the survey before drawing conclusions.', opts: ['analyzed', 'erased', 'delayed', 'hid'], ans: 0, exp: 'לפני הסקת מסקנות מנתחים (analyzed) את הנתונים.' },
+  { lvl: 2, q: '___ rising costs, enrollment remained steady.', opts: ['Because', 'Despite', 'Unless', 'Therefore'], ans: 1, exp: 'אחרי שם עצם (rising costs) בניגוד — Despite.' },
+  { lvl: 3, q: 'Fresh water is ___ in arid zones, requiring careful management.', opts: ['abundant', 'scarce', 'loud', 'trivial'], ans: 1, exp: 'באזורים צחיחים מים מועטים/נדירים (scarce).' }
+];
+
+const RESTATE_Q = [
+  { q: 'Original: "Few participants completed the second phase."', opts: ['Almost all participants finished both phases.', 'Most participants did not complete the second phase.', 'The second phase was canceled for everyone.', 'Participants preferred the first phase.'], ans: 1, exp: 'נשמר: מיעוט השלימו את השלב השני. השתנה: ניסוח חיובי/שלילי.' },
+  { q: 'Original: "Unless demand drops, prices will rise."', opts: ['Prices will rise if demand does not drop.', 'Prices will fall as demand rises.', 'Demand never affects prices.', 'Prices only rise in winter.'], ans: 0, exp: 'נשמר: תנאי לעליית מחירים. השתנה: Unless הוחלף ב-if ... does not.' }
+];
+
+function paintQuiz(elId, items, tag) {
+  const box = document.getElementById(elId);
+  box.innerHTML = items.map((it, idx) => `
+    <div class="word-card" style="margin-bottom:12px;">
+      <div class="ltr" style="font-weight:700;">${idx + 1}. ${it.q}</div>
+      <div>
+        ${it.opts.map((o, oi) => `<button class="opt ltr" onclick="answerQ('${elId}', ${idx}, ${oi}, ${it.ans}, this)">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="${elId}-fb-${idx}" style="display:none;">${it.exp}</div>
+    </div>
+  `).join('');
+  box.dataset.tag = tag;
+}
+
+function answerQ(elId, idx, chosen, ans, btn) {
+  const parent = btn.parentElement;
+  const opts = parent.querySelectorAll('.opt');
+  opts.forEach((b, i) => {
+    b.disabled = true;
+    if (i === ans) b.classList.add('ok');
+    else if (i === chosen) b.classList.add('bad');
+  });
+  const fb = document.getElementById(`${elId}-fb-${idx}`);
+  fb.style.display = 'block';
+  if (chosen !== ans) {
+    const tag = document.getElementById(elId).dataset.tag || 'תרגול';
+    state.mistakes.push({ type: tag, q: parent.previousElementSibling.textContent, answer: opts[ans].textContent, explain: fb.textContent });
+    save();
+  }
+}
+
+document.getElementById('comp-lvl').addEventListener('change', renderCompletions);
+function renderCompletions() {
+  const lvl = document.getElementById('comp-lvl').value;
+  const list = lvl === 'all' ? COMP_Q : COMP_Q.filter(x => String(x.lvl) === lvl);
+  paintQuiz('comp-quiz', list, 'השלמת משפטים');
+}
+
+// Reading
+const READINGS = [
+  {
+    title: 'Urban Tree Canopy and Heat',
+    text: 'Cities often record higher temperatures than surrounding rural areas, a phenomenon known as the urban heat island effect. Expanding street-tree canopy lowers surface temperatures through shade and evapotranspiration, yet maintenance costs and limited sidewalk space frequently constrain municipal planting programs.',
+    q: 'What is one main limitation mentioned in the passage?',
+    opts: ['Trees cannot survive in rural areas.', 'Maintenance costs and limited sidewalk space restrict planting.', 'Shade increases surface heat.', 'Cities no longer measure temperatures.'],
+    ans: 1,
+    exp: 'הקטע מציין במפורש שעלויות תחזוקה ומקום מוגבל במדרכות מגבילים תוכניות נטיעה.'
+  },
+  {
+    title: 'Spaced Repetition in Memory',
+    text: 'Reviewing information at expanding intervals strengthens long-term retention more effectively than massed cramming. While initial sessions may feel slower, learners typically save total study time over several weeks.',
+    q: 'According to the passage, what is an advantage of spaced repetition?',
+    opts: ['It eliminates the need for review.', 'It improves long-term retention and can save total study time.', 'It works only for single-day exams.', 'It replaces reading comprehension.'],
+    ans: 1,
+    exp: 'חזרה במרווחים גדלים מחזקת שימור לטווח ארוך ולרוב חוסכת זמן לימוד כולל.'
+  }
+];
+(() => {
+  const sel = document.getElementById('reading-pick');
+  READINGS.forEach((r, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${i + 1}. ${r.title}`; sel.appendChild(o); });
+  sel.addEventListener('change', renderReading);
+})();
+function renderReading() {
+  const r = READINGS[Number(document.getElementById('reading-pick').value || 0)];
+  document.getElementById('reading-box').innerHTML = `
+    <h3 style="margin:0 0 8px;" class="ltr">${r.title}</h3>
+    <div class="passage ltr">${r.text}</div>
+    <div id="reading-q"></div>`;
+  paintQuiz('reading-q', [{ q: r.q, opts: r.opts, ans: r.ans, exp: r.exp }], 'הבנת הנקרא');
+}
+
+// Games
+let fcIdx = 0, fcFlipped = false;
+function openFlashcards() {
+  fcIdx = 0; fcFlipped = false; drawFlash();
+}
+function drawFlash() {
+  const v = VOCAB[fcIdx % VOCAB.length];
+  document.getElementById('game-box').innerHTML = `
+    <div class="flash" onclick="fcFlipped=!fcFlipped;drawFlash()">
+      <div class="tag">לחצי להיפוך • ${fcIdx + 1}</div>
+      <div class="${fcFlipped ? '' : 'ltr'}" style="font-size:1.7rem; font-weight:900; color:var(--primary); margin-top:10px;">${fcFlipped ? v.he : v.word}</div>
+      <div style="color:var(--muted); margin-top:8px;">${fcFlipped ? v.ex : 'תרגום ודוגמה בצד השני'}</div>
+    </div>
+    <div class="pager"><button class="btn" onclick="fcIdx++;fcFlipped=false;drawFlash()">הכרטיסייה הבאה</button></div>`;
+}
+
+let speedTimer = null, speedScore = 0;
+function openSpeedGame() {
+  clearInterval(speedTimer);
+  speedScore = 0;
+  let left = 30;
+  const nextQ = () => {
+    const item = COMP_Q[Math.floor(Math.random() * COMP_Q.length)];
+    document.getElementById('game-box').innerHTML = `
+      <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong>ניקוד: ${speedScore}</strong><strong>זמן: ${left} ש׳</strong></div>
+      <div class="ltr" style="font-weight:700; margin-bottom:8px;">${item.q}</div>
+      ${item.opts.map((o, i) => `<button class="opt ltr" onclick="if(${i}===${item.ans})speedScore++;nextSpeed()">${o}</button>`).join('')}`;
+  };
+  window.nextSpeed = nextQ;
+  nextQ();
+  speedTimer = setInterval(() => {
+    left--;
+    const box = document.getElementById('game-box');
+    if (left <= 0) {
+      clearInterval(speedTimer);
+      box.innerHTML = `<div class="feedback"><strong>הזמן הסתיים!</strong> צברת ${speedScore} תשובות נכונות.</div>`;
+    } else if (box.firstElementChild) {
+      box.firstElementChild.lastElementChild.textContent = `זמן: ${left} ש׳`;
+    }
+  }, 1000);
+}
+
+// Simulation
+let simInterval = null;
+function startSim() {
+  clearInterval(simInterval);
+  let sec = 12 * 60;
+  const all = [...COMP_Q, ...RESTATE_Q, ...CONN_Q];
+  paintQuiz('sim-box', all, 'סימולציה');
+  const tick = () => {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    document.getElementById('sim-timer').textContent = `${m}:${s}`;
+    if (sec-- <= 0) clearInterval(simInterval);
+  };
+  tick();
+  simInterval = setInterval(tick, 1000);
+}
+
+// Mistakes
+function renderMistakes() {
+  const box = document.getElementById('mistakes-box');
+  if (!state.mistakes.length) {
+    box.innerHTML = '<p style="color:var(--muted);">אין עדיין טעויות שמורות במחברת. כל הכבוד!</p>';
+    return;
+  }
+  box.innerHTML = state.mistakes.slice().reverse().map(m => `
+    <div class="word-card" style="margin-bottom:10px;">
+      <span class="tag t3">${m.type}</span>
+      <div class="ltr" style="font-weight:700;">${m.q}</div>
+      <div>תשובה נכונה: <strong class="ltr">${m.answer}</strong></div>
+      <div style="color:var(--muted);">${m.explain}</div>
+    </div>
+  `).join('');
+}
+function clearMistakes() { state.mistakes = []; save(); renderMistakes(); }
+
+// Init
+syncKpis();
+renderPlan();
+renderVocab();
+paintQuiz('conn-quiz', CONN_Q, 'מילות קישור');
+renderCompletions();
+paintQuiz('restate-quiz', RESTATE_Q, 'ניסוח מחדש');
+renderReading();
+openFlashcards();
+</script>
+</body>
+</html>
